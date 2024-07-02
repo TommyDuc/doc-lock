@@ -1,0 +1,58 @@
+[project]
+name = "doc-lock"
+dynamic = ["version"]
+description = "An invisible dependencies checker."
+authors = [
+    {name = "Tommy Duchesne", email = "tommy.duchesne2@gmail.com"},
+]
+dependencies = []
+requires-python = ">=3.12"
+readme = "README.md"
+license = {text = "GPL-3.0"}
+
+[project.urls]
+Homepage = "https://github.com/TommyDuc/doc-lock"
+Repository = "https://github.com/TommyDuc/doc-lock"
+
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
+
+[tool.pdm.dev-dependencies]
+test = [
+    "pytest",
+    "pytest-cov",
+    "pytest-mock",
+]
+lint = [
+    "black",
+    "mypy",
+    "ruff",
+]
+
+[tool.ruff]
+include = [
+    "src",
+    "tests",
+]
+line-length = 120
+mccabe = { max-complexity = 14 }
+target-version = "py312"
+
+[tool.ruff.pydocstyle]
+convention = "google"
+
+[tool.black]
+line-length = 120
+target-version = ["py312"]
+
+[tool.coverage.run]
+source = ['src']
+branch = true
+
+[tool.coverage.paths]
+source = ["src"]
+
+[tool.pdm]
+distribution = true
+version = { source="scm" }
