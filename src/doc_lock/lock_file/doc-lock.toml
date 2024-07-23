@@ -1,0 +1,34 @@
+# Example of a doc-lock.toml file
+
+# List all coupling groups so they are explicitly listed and to avoid creating new ones by accident
+coupling-groups = [
+    "api-routes",
+    "cli-options",
+    "embedded-device-registers"
+]
+
+[sources.api-server-master]
+description = "Some external API server from another silo inside the organization"
+fetcher = "git"
+remote = "git@github.com:FooBar/api-server.git"
+refspec = "master"
+
+[sources.api-server-dev]
+description = "Dev branch of the same API server but on the dev branch so we can catch future breaking changes"
+fetcher = "git"
+remote = "git@github.com:FooBar/api-server.git"
+refspec = "dev"
+
+[[couplings.api-routes]]
+description = "Hardcoded API routes that we will eventually remove"
+
+[couplings.api-routes.crud]
+description = "Make sure the CRUD route remains the same as the external service"
+sources = ["api-server-master", "api-server-dev"]
+path = "api/routes.py"
+regexes = [
+    ['"v1/crud/create"']
+]
+
+[couplings.api-routes.version]
+description = "Make sure the major version number doesn't change"
