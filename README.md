@@ -10,6 +10,7 @@ One solution is to use template frameworks such as `cookiecutter` or `copier` bu
 Thus a solution is needed to quickly asses that these invisible dependencies remain valid.
 
 Typical use cases:
+
 * Keeping documentation up to date
 * Detecting breaking changes
 * Keeping API promises
@@ -39,9 +40,11 @@ While it is very tempting to replace unit tests and sound designs with a lock th
 Don't be *that guy* who talks loud and use this tool to police what your developers do because you do not trust them.
 `doc-lock` should be seen only as a last resort safety net or a temporary scaffold.
 
-Every lock you put should be seen as adding to your technical debt.
+Every lock you put should be seen as adding to your technical debt but with less interest.
 
 ## Design
+
+### High Level Design
 
 * DL should be seen as a complementary to automated tests and therefore should be **fast**.
 * Ease of use with through progressive disclosure of complexity.
@@ -55,12 +58,100 @@ Every lock you put should be seen as adding to your technical debt.
 * Extensible source fetchers
 * Caching?
 
+### Config and lock file
+
+Locks should not be in a project's file embedded source files in comments because it would impact performances by searching through all the files.
+It also could be impacted by unrelated symbols inside the source files, which could only be partially solved by a syntax aware syntax.
+Therefore, the program should read from files specified from its args.
+
+There should be two different files: one configuration file written by and for humans, and another lock file written by the program.
+Both should be in `TOML` since it has seen great success in Python and Rust and other major projects.
+No archaic `ini` files.
+No loose and over the top verbose `JSON`.
+No "in which included file does that come from" `YAML` file with a 1000 pages language spec and 3000 pages errata.
+
+The config file should have the following concepts:
+
+* `version`
+* `coupling-groups`
+* `couplings`
+* `sources`
+* `fetchers`
+* `extractors`
+* `filters`
+* `tests`
+
+The purpose of the lock file is to keep track of the state of the strings extracted from `extractors` each sources, when needed.
+The typical usage is to check if a line has changed since the last time the program ran and find when if coming from a VCS.
+
+### Coupling Groups
+
+A `coupling-group` is a way to regroup logically a set of couplings.
+Couplings should be declared at the top level to not only make clear what the config is about but also to avoid creating new ones by mistake.
+
+After that a coupling is referenced through a coupling's `groups` field.
+A coupling can belong to multiple coupling-groups.
+
+### Couplings
+
+A coupling is a way to verify a dependency is still coherent.
+A coupling must belong to at least one `coupling-group`.
+
+The following fields are used to define define `test-chains` out of the combinations of `sources` and `tests`:
+
+* The `sources` of a coupling is a way to fetch one or multiple file trees.
+* The `extractor` is used to specify how to produce the list of strings that will be fed to the `filters`.
+* The `filters` are a list of transformative chained operations on the list of strings of the `extractor` to the `tests`.
+* The `tests` field contains one or more way to test the output from the `filters` with a list of `tests`.
+
+### Sources
+
+A source is a way to access and reference a `file tree` through a `fetcher`.
+If a fetcher is a single file then it will be represented as that file at the root of the file tree.
+A source should have the information necessary to fetch a specific or last version of a file tree.
+
+### Extractors
+
+An extractor extracts a list of strings from a file from the file tree of a `source`.
+For example an extractor could simply split a file by new lines or only a few specific lines.
+If the file is binary then the list of strings will be a string of hexadecimal numbers.
+
+### Fetchers
+
+The way by which a source fetches its source tree:
+
+* Filesystem location
+* Git
+* SSH
+* HTTP\[S\]
+* stdin
+* etc.
+
+### Filters
+
+Takes the list of strings output of an extractor or another filter and transforms it into another list of strings.
+An empty list fed into a filter should result in a failed `test-chain`.
+
+### Tests
+
+A test takes a list of strings from the last `filter` of a `coupling` and performs a validation operation on them.
+Typical tests would be:
+
+* Number of strings
+* Strings comparisons
+* Regular expressions
+* Lines changes since a certain revision in the VCS
+
+### Test-Chain
+
+A `test-chain` designates the flow of data from a source to a final test.
+It is more of a concept than an actual element in the configuration.
+
+A `test-chain` has the following structure: `source-x`->`extractor`->`filter-1`->`filter-2`->`filter-n`->`test-y`
+
 ## TODO
 
 * Lock file design
-  * `TOML`, because `JSON` is too loose and verbose and `YAML` has a 3000 pages erratum (lol) and it has seen great success in other languages such as Rust and Python.
-  * Autodetect a top-level `doc-lock` folder and recursively apply lock files
-  * lock file specification
 * Fetchers
   * Git
   * File
@@ -76,5 +167,6 @@ Every lock you put should be seen as adding to your technical debt.
   * Byte ranges
   * Plugin system
 * CLI
+* Verbosity, logging and tracing
 * VSCode extension
 * Docker image
