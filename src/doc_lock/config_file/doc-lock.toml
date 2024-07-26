@@ -1,0 +1,61 @@
+# Example of a doc-lock.toml file
+
+# List all coupling groups.
+# Implicitly discovering them could cause creating new ones by accident.
+coupling-groups = [
+    "api-routes",
+    "cli-options",
+    "embedded-device-registers",
+]
+
+# A source that fetches a branch from a git repo.
+[sources.api-server-master]
+description = "Some external API server from another silo inside the organization"
+fetcher = "git"
+remote = "git@github.com:FooBar/api-server.git"
+refspec = "master"
+
+# Another source that fetches another branch from the same git repo.
+[sources.api-server-dev]
+description = "Dev branch of the same API server but on the dev branch so we can catch future breaking changes"
+fetcher = "git"
+remote = "git@github.com:FooBar/api-server.git"
+refspec = "dev"
+
+[master-records.api-reference]
+description = "The offcial documentation describing the API routes"
+source = "documentation"
+filters = [
+    "range: 100:200",
+    "a-re:(4) crud routes",
+    "range: 2:",
+    "re: (/\\w+)+",
+    "trim: \"",
+    "filter-empty",
+]
+
+[master-records.registers]
+description = "The registers read from the PDF documentation of an embedded device"
+lines = [
+    "rx = 0x0e",
+    "tx = 0x1e",
+    "rx_clr = 0x0f",
+    "tx_clr = 0x1f",
+]
+
+[sources.documentation]
+description = "The official API documentation"
+fetcher = "http"
+url = "https://raw.githubusercontent.com/TommyDuc/doc-lock/513766f0ecd62d2c26e6ace15eb30401da1a834b/README.md"
+
+[couplings.crud]
+description = "Make sure the CRUD route remains the same as the external service"
+groups = ["api-routes"]
+sources = ["api-server-master", "api-server-dev"]
+path = "api/routes.py"
+extractors = [
+    
+]
+
+[couplings.api-routes.version]
+description = "Make sure the major version number doesn't change"
