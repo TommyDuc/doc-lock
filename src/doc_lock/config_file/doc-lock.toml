@@ -2,10 +2,9 @@
 
 # List all coupling groups.
 # Implicitly discovering them could cause creating new ones by accident.
-coupling-groups = [
-    "api-routes",
-    "cli-options",
-    "embedded-device-registers",
+test-tags = [
+    "documentation",
+
 ]
 
 # A source that fetches a branch from a git repo.
@@ -22,19 +21,46 @@ fetcher = "git"
 remote = "git@github.com:FooBar/api-server.git"
 refspec = "dev"
 
-[master-records.api-reference]
-description = "The offcial documentation describing the API routes"
-source = "documentation"
+[sources.documentation]
+description = "The official API documentation"
+fetcher = "http"
+url = "https://raw.githubusercontent.com/TommyDuc/doc-lock/513766f0ecd62d2c26e6ace15eb30401da1a834b/README.md"
+
+# Lines can be defined at the top level to be reused
+[filters.lines-with-tabs]
 filters = [
+    "re: \\t",
+]
+
+[records.crud-api-reference]
+description = "The CRUD routes from the documentation"
+sources = ["documentation"]
+path = "doc/crud.md"
+filters = [
+    "$lines-with-tabs",
     "range: 100:200",
     "a-re:(4) crud routes",
     "range: 2:",
     "re: (/\\w+)+",
     "trim: \"",
     "filter-empty",
+    "sort-ascending",
 ]
 
-[master-records.registers]
+[records.code-crud-routes]
+description = "The crud routes from the source code"
+sources = [
+    "api-server-master",
+    "api-server-dev",
+]
+path = "src/api/crud.py"
+filters = [
+    "re: (create|read|update|delete) = ",
+    "remove-re: (create|read|update|delete) = ",
+    "sort-ascending",
+]
+
+[records.registers]
 description = "The registers read from the PDF documentation of an embedded device"
 lines = [
     "rx = 0x0e",
@@ -43,19 +69,12 @@ lines = [
     "tx_clr = 0x1f",
 ]
 
-[sources.documentation]
-description = "The official API documentation"
-fetcher = "http"
-url = "https://raw.githubusercontent.com/TommyDuc/doc-lock/513766f0ecd62d2c26e6ace15eb30401da1a834b/README.md"
-
-[couplings.crud]
-description = "Make sure the CRUD route remains the same as the external service"
-groups = ["api-routes"]
-sources = ["api-server-master", "api-server-dev"]
-path = "api/routes.py"
-extractors = [
-    
+[tests.crud-routes]
+equality = [
+    "crud-api-reference",
+    "code-crud-routes",
 ]
-
-[couplings.api-routes.version]
-description = "Make sure the major version number doesn't change"
+tags = [
+    "documentation",
+    "crud",
+]

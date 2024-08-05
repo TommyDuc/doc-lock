@@ -1,13 +1,13 @@
 # Doc Lock
 
-An invisible couplings checker.
+An invisible dependency checker.
 
 `doc-lock` is a tool used to test if changes across multiple code repositories or external projects will remain valid.
 Often times it is impossible to make sure that some values such as environment variables' names and documentation match what they are supposed to represent.
 Unless a developer happens to "think about it" these errors will ship into production.
 
-One solution is to use template frameworks such as `cookiecutter` or `copier` but this not always possible and even projects who use those could be dependant on invisible couplings.
-Thus a solution is needed to quickly asses that these invisible couplings remain valid.
+One solution is to use template frameworks such as `cookiecutter` or `copier` but this not always possible and even projects who use those could still be dependant on other invisible dependencies.
+Thus a solution is needed to quickly asses that these invisible dependencies remain valid through the evolution of those code repositories.
 
 Typical use cases:
 
@@ -17,30 +17,27 @@ Typical use cases:
 * Foreseeing unplanned work ahead of time
 
 * [Doc Lock](#doc-lock)
-  * [Invisible Couplings](#invisible-couplings)
+  * [Invisible Dependencies](#invisible-dependencies)
   * [Contraindications](#contraindications)
   * [Design](#design)
     * [High Level Design](#high-level-design)
     * [Config and lock file](#config-and-lock-file)
-    * [Coupling Groups](#coupling-groups)
-    * [Couplings](#couplings)
+    * [Test Groups](#test-groups)
     * [Sources](#sources)
-    * [Extractors](#extractors)
+    * [Records](#records)
     * [Fetchers](#fetchers)
     * [Filters](#filters)
     * [Tests](#tests)
-    * [Test-Chain](#test-chain)
-  * [TODO](#todo)
 
-## Invisible Couplings
+## Invisible Dependencies
 
-An invisible coupling is any implicit coupling between two or more software components, data, behavior or piece of knowledge whose incoherency is made evident only by a malfunction.
+An invisible dependency is any implicit dependency between two or more software components, data, behavior or piece of knowledge whose incoherency is made evident only by causing malfunction.
 
 Once one is made aware of this concept, it then becomes obvious that these are everywhere:
 
 * Uncaught exceptions: a callee expects the exception it raises to be managed but the caller has no way to explicit way to know unless it crashes the program.
 * Race conditions: a resource is expected to be assured mutual exclusion but which part of the code will be called from multiple threads is non explicit in most programming languages.
-* Typing is a way to manage hidden couplings. For example before Python had type annotations, projects used to have a bunch of tests ony dedicated to catch errors caused by typing.
+* Typing is a way to manage hidden dependencies. For example before Python had type annotations, projects used to have a bunch of tests ony dedicated to catch errors caused by typing.
 * Memory management systems such as smart pointers, garbage collectors and borrowers are a way not to forget freeing memory, which could only otherwise detected when a memory leak is detected.
 * Automated tests are often used to make sure multiple components work harmoniously to produce the expected results, which otherwise would be impossible without trying the software.
 * CIs and other automation systems are often broken because an external source changes or ceases to exist.
@@ -89,50 +86,34 @@ No "in which included file does that come from" `YAML` file with a 1000 pages la
 
 The config file should have the following concepts:
 
-* `coupling-groups`
-* `couplings`
 * `sources`
-* `fetchers`
-* `extractors`
+* `records`
 * `filters`
+* `test-tags`
 * `tests`
-* `master-record`
 
 The purpose of the lock file is to keep track of the state of the strings extracted from `extractors` each sources, when needed.
 The typical usage is to check if a line has changed since the last time the program ran and find when if coming from a VCS.
 
-### Coupling Groups
+### Test Tags
 
-A `coupling-group` is a way to regroup logically a set of couplings.
-Couplings should be declared at the top level to not only make clear what the config is about but also to avoid creating new ones by mistake.
+A `test-tag` is a way to regroup logically a set of tests.
+Tests should be declared at the top level to not only make clear what the config is about but also to avoid creating new ones by mistake.
 
-After that a coupling is referenced through a coupling's `groups` field.
-A coupling can belong to multiple coupling-groups.
-A `coupling-group` with no member `coupling` is considered invalid.
-
-### Couplings
-
-A coupling is a way to verify a dependency is still coherent.
-A coupling must belong to at least one `coupling-group`.
-
-The following fields are used to define define `test-chains` out of the combinations of `sources` and `tests`:
-
-* The `sources` of a coupling is a way to fetch one or multiple file trees.
-* The `extractor` is used to specify how to produce the list of strings that will be fed to the `filters`.
-* The `filters` are a list of transformative chained operations on the list of strings of the `extractor` to the `tests`.
-* The `tests` field contains one or more way to test the output from the `filters` with a list of `tests`.
+A test can have zero or multiple `test-tags`.
+A `test-tag` with no associated test is considered invalid while a test with no declared group belongs to `test-groups.default`.
 
 ### Sources
 
-A `source` is a way to access and reference a `file tree` through a `fetcher`.
-If a fetcher is a single file then it will be represented as that file at the root of the file tree.
+A `source` is a way to access and reference a `file tree` through the specified `fetcher`.
+If the source points to a specific file then it will be represented as that file at the root of the file tree.
 A `source` should have the information necessary to fetch a specific or last version of a file tree.
-A source that produces an empty output is considered invalid.
+A source that produces an empty file tree is considered invalid.
 
-### Extractors
+### Records
 
-An extractor extracts a list of strings from a file from the file tree of a `source`.
-For example an extractor could simply split a file by new lines or only a few specific lines.
+A record extracts a list of strings from a file from the file tree of a `source` or specifies them directly through its `lines` attribute.
+For example a record could simply split a file by new lines or only a few specific lines.
 If the file is binary then the list of strings will be a string of hexadecimal numbers.
 An extractor is specified by a string in the form of `<extractor>[: <spec>]`.
 For example:
@@ -150,13 +131,13 @@ The way by which a source fetches its source tree:
 * Git
 * SSH
 * HTTP\[S\]
-* stdin
 * etc.
 
 ### Filters
 
 Takes the list of strings output of an extractor or another filter and transforms it into another list of strings.
 All list of strings are based 1.
+Filters can be defined at the top under `filters.filter-name` and be referenced as `$filter-name`.
 
 The `filters` fields are composed of a list of strings specifying the filters in the form of:
 `<type>: <spec>`.
@@ -174,51 +155,31 @@ For example:
 * `b-re:(5) <spec>`: will let through all lines that have a match and the 5 preceding lines if possible
 * `c-re:(5) <spec>`: will let through all lines that have a match and the 5 preceding and following lines if possible
 * `filter-empty` will remove all empty lines
+* `sh: <shell-command params>` will feed the lines as the standard input and outputs the lines produced by the shell command.
 
 An empty list fed into a filter should result in a failed `test-chain`.
 
-Filters can be reused if the are defined in the `filters-collection` table.
-
-### Master-Records
-
-A `master-record` is a reference list of strings that couplings can refer back too.
-It is composed of a single `source` and a list of filters which produce its output.
-
 ### Tests
 
-A test takes a list of strings from the last `filter` of a `coupling` and performs a validation operation on them.
-Typical tests would be:
+A `test` specifies a set of records a condition to succeed.
+A condition can be one of:
+
+* `equality`: succeeds if all the given records are equal line by line
+* `set-equality`: Like `equality` but the order of the lines and duplicates don't matter.
+* `count: 5`: succeeds if all the given records have `n` lines
+
+```toml
+[tests.test-name]
+records = [
+  "record1",
+  "record2",
+]
+condition = "equality"
+```
+
+Typical conditions of success are:
 
 * Number of strings
 * Strings comparisons
 * Regular expressions
 * Lines changes since a certain revision in the VCS
-
-### Test-Chain
-
-A `test-chain` designates the flow of data from a source to a final test.
-It is more of a concept than an actual element in the configuration.
-
-A `test-chain` has the following structure: `source-x`->`extractor`->`filter-1`->`filter-2`->`filter-n`->`test-y`
-
-## TODO
-
-* Lock file design
-* Fetchers
-  * Git
-  * File
-  * HTTP(S)
-  * SSH
-  * Mercurial
-  * Plugin system
-* Verifiers
-  * Whole repository
-  * Whole file
-  * Lines (plus optional columns)
-  * Lines with regular expressions
-  * Byte ranges
-  * Plugin system
-* CLI
-* Verbosity, logging and tracing
-* VSCode extension
-* Docker image
