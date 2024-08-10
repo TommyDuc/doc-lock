@@ -8,6 +8,7 @@ authors = [
 dependencies = [
     "anyio",
     "asyncstdlib",
+    "click",
     "gitpython",
     "pydantic",
 ]
