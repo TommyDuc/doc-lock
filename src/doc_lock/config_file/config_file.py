@@ -1,9 +1,11 @@
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 import tomllib
-from typing import Any
+from typing import Any, Type
+from typing_extensions import TypeVar
 from pydantic.dataclasses import dataclass
 
+T = TypeVar("T")
 
 @dataclass(frozen=True)
 class DocLockConfig:
@@ -36,3 +38,10 @@ def _toml_to_test_tags(config_toml: Mapping[str, Any]) -> Sequence[str]:
             raise ValueError("'test-tags' cannot be empty or only whitespaces")
         test_tags.append(t)
     return test_tags
+
+
+def _try_get_from_toml_dict(toml_dict: Mapping[str, Any], key: str, type: Type[T]) -> T | None:
+    o = toml_dict.get(key)
+    if isinstance(o, type):
+        return o
+    return None
