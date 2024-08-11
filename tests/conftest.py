@@ -1,7 +1,8 @@
 from pathlib import Path
 import pytest
 
-from doc_lock.config_file.config_file import DocLockConfig
+from doc_lock.config_file.config_file import DocLockConfig, FileSystemSource
+
 
 @pytest.fixture()
 def dev_config_file(resource_path_root: Path) -> Path:
@@ -9,10 +10,17 @@ def dev_config_file(resource_path_root: Path) -> Path:
 
 
 @pytest.fixture()
-def dev_config() -> DocLockConfig:
+def dev_config(resource_path_root: Path) -> DocLockConfig:
     return DocLockConfig(
-        test_tags = [
+        test_tags=[
             "crud",
             "documentation",
-        ]
+        ],
+        sources={
+            "crud-api-documentation": FileSystemSource(
+                name="crud-api-documentation",
+                description="Some external API from another silo in the organization",
+                path=resource_path_root.absolute() / "dev_fs",
+            ),
+        },
     )
