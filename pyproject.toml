@@ -2,19 +2,11 @@
 name = "doc-lock"
 dynamic = ["version"]
 description = "An invisible dependencies checker."
-authors = [
-    {name = "Tommy Duchesne", email = "tommy.duchesne2@gmail.com"},
-]
-dependencies = [
-    "anyio",
-    "asyncstdlib",
-    "click",
-    "gitpython",
-    "pydantic",
-]
+authors = [{ name = "Tommy Duchesne", email = "tommy.duchesne2@gmail.com" }]
+dependencies = ["anyio", "asyncstdlib", "click", "gitpython", "pydantic"]
 requires-python = ">=3.12"
 readme = "README.md"
-license = {text = "GPL-3.0"}
+license = { text = "GPL-3.0" }
 
 [project.urls]
 Homepage = "https://github.com/TommyDuc/doc-lock"
@@ -34,22 +26,13 @@ test = [
     "freezegun",
     "time-machine>=2.13.0",
 ]
-type-check = [
-    "mypy>=1.6",
-    "lxml",
-]
-lint = [
-    "ruff>=0.1",
-]
+type-check = ["mypy>=1.6", "lxml"]
+lint = ["ruff>=0.1"]
 
 [tool.ruff]
 target-version = "py312"
 line-length = 120
 src = ["src", "tests"]
-mccabe = { max-complexity = 14 }
-
-[tool.ruff.pydocstyle]
-convention = "google"
 
 [tool.black]
 line-length = 120
@@ -64,7 +47,7 @@ source = ["src"]
 
 [tool.pdm]
 distribution = true
-version = { source="scm" }
+version = { source = "scm" }
 
 [tool.lint.ruff]
 select = ["ALL"]
@@ -101,8 +84,11 @@ ignore = [
     "RET504",
 ]
 
-[tool.ruff.lint.pydocstyle]
+[tool.lint.pydocstyle]
 convention = "google"
+
+[tool.lint.mcabe]
+max-complexity = 14
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = [
@@ -125,17 +111,17 @@ skip_covered = true
 skip_empty = true
 show_missing = true
 exclude_lines = [
-  "pragma: no cover",
-  "raise AssertionError",
-  "raise NotImplementedError",
-  "if False:",
-  "^\\s*\\.{3}$",
-  "^\\s*assert isinstance.*$",
-  "if __name__ == .__main__.:",
-  "if TYPE_CHECKING:",
-  "@overload",
-  "def __str__",
-  "def __repr__",
+    "pragma: no cover",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if False:",
+    "^\\s*\\.{3}$",
+    "^\\s*assert isinstance.*$",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "@overload",
+    "def __str__",
+    "def __repr__",
 ]
 
 [tool.pytest.ini_options]
