@@ -22,7 +22,7 @@ Typical use cases:
   * [Design](#design)
     * [High Level Design](#high-level-design)
     * [Config and lock file](#config-and-lock-file)
-    * [Test Groups](#test-groups)
+    * [Test Tags](#test-tags)
     * [Sources](#sources)
     * [Records](#records)
     * [Fetchers](#fetchers)
@@ -105,7 +105,7 @@ A `test-tag` with no associated test is considered invalid while a test with no 
 
 ### Sources
 
-A `source` is a way to access and reference a `file tree` through the specified `fetcher`.
+A `source` is a way to access and reference a `file tree` through the specified `fetcher` (`sources.<fetcher>`).
 If the source points to a specific file then it will be represented as that file at the root of the file tree.
 A `source` should have the information necessary to fetch a specific or last version of a file tree.
 A source that produces an empty file tree is considered invalid.
@@ -127,11 +127,13 @@ For example:
 
 The way by which a source fetches its source tree:
 
-* Filesystem location
-* Git
-* SSH
-* HTTP\[S\]
+* Filesystem location (`sources.fs`)
+* Git (`sources.git`)
+* SSH (`sources.ssh`)
+* HTTP\[S\] (`sources.http`)
 * etc.
+
+The fetcher is specified by the `sources.<fetcher name>` field.
 
 ### Filters
 
