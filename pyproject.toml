@@ -49,6 +49,23 @@ source = ["src"]
 distribution = true
 version = { source = "scm" }
 
+[tool.pdm.scripts]
+format = "ruff format src tests"
+fix-lint = "ruff check --fix-only src tests"
+fix = { composite = ["format", "fix-lint"] }
+lint = "ruff check src tests"
+type-check = "mypy src tests"
+test = "pytest -rfE -n auto --cov doc_lock tests --cov-report html:reports/coverage"
+coverage = "python -m coverage report --data-file .coverage --fail-under 95"
+check-markers = "pytest --collect-only --strict-markers tests"
+validate = { composite = [
+    "lint",
+    "type-check",
+    "check-markers",
+    "test",
+    "coverage",
+] }
+
 [tool.lint.ruff]
 select = ["ALL"]
 ignore = [
