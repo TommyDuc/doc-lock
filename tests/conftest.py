@@ -1,7 +1,8 @@
 from pathlib import Path
 import pytest
 
-from doc_lock.config_file.config_file import DocLockConfig, FileSystemSource
+from doc_lock.config_file._parsing import DocLockConfig
+from doc_lock.config_file._common import FileSystemSource
 
 
 @pytest.fixture()
