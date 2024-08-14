@@ -1,0 +1,74 @@
+import re
+from collections.abc import Mapping
+from typing import Any
+from doc_lock.config_file._common import (
+    LineFilter,
+    LineModifier,
+    RangeLineModifier,
+    RemoveEmptyLineModifier,
+    SortLineModifier,
+    TrimLineModifier,
+    _try_get_from_toml_dict,
+)
+
+
+def _toml_to_line_filters(config_toml: Mapping[str, Any]) -> Mapping[str, LineFilter]:
+    filters_toml = _try_get_from_toml_dict(config_toml, "filters", dict)
+    if not filters_toml:
+        raise TypeError("Invalid field '.filters'")
+
+    return {k: _toml_line_filters_to_line_filter(k, v) for k, v in filters_toml.items()}
+
+
+def _toml_line_filters_to_line_filter(name: str, line_filters_toml: Mapping[str, Any]) -> LineFilter:
+    filters_field_toml = _try_get_from_toml_dict(line_filters_toml, "lines-modifiers", list)
+    if not filters_field_toml:
+        raise TypeError(f"Invalid field: '.filters.{name}.lines-modifiers'")
+    return LineFilter(name, [_toml_line_modifier_to_line_modifier(m) for m in filters_field_toml])
+
+
+def _toml_line_modifier_to_line_modifier(toml_modifier: Any) -> LineModifier:
+    if not isinstance(toml_modifier, str):
+        raise TypeError("Invalid line modifier")
+    match = re.match(r"^((?:\w|-)+)(?:\:\s+(.*))?$", toml_modifier)
+    if not match:
+        raise ValueError(f"Invalid line modifier: '{toml_modifier}'")
+
+    key = match.group(1)
+    value = match.group(2)
+    match key:
+        case "range":
+            return _parse_range(value)
+        case "trim":
+            return _parse_trim(value)
+        case "remove-empty":
+            return RemoveEmptyLineModifier()
+        case "sort-ascending":
+            return SortLineModifier("ascending")
+        case "sort-descending":
+            return SortLineModifier("descending")
+        case _:
+            raise ValueError(f"Invalid line modifier: '{key}'")
+
+
+def _parse_range(value: str) -> RangeLineModifier:
+    if not value:
+        raise ValueError(f"Invalid range line modifier: '{value}'")
+    left_right_match = re.match(r"^([0-9]+)?:([0-9]+)?$", value)
+    if not left_right_match:
+        raise ValueError(f"Invalid range line-modifier: '{value}'")
+
+    first_line_str = left_right_match.group(1)
+    last_line_str = left_right_match.group(2)
+    first_line = int(first_line_str) if first_line_str is not None else None
+    last_line = int(last_line_str) if last_line_str is not None else None
+
+    if first_line is not None and last_line is not None and first_line >= last_line:
+        raise ValueError(f"first line must be before last line in range line modifier: '{value}'")
+
+    return RangeLineModifier(first_line, last_line)
+
+
+def _parse_trim(value: str | None) -> TrimLineModifier:
+    value = None if value == "" else value
+    return TrimLineModifier(value)

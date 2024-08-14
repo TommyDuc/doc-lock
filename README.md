@@ -146,9 +146,8 @@ The `filters` fields are composed of a list of strings specifying the filters in
 For example:
 
 * `range 2:15` will select lines 2 to 15.
-* `range: 2,10:15,4` will take lines from line 2 at column 10 up to lines 15 at column 4.
 * `trim` will remove all leading and trailing white spaces.
-* `trim: '"'` will remove all trailing and leading double quotes.
+* `trim: "'` will remove all trailing and leading double and single quotes.
 * `re: <spec>` will apply to each individual line a regular expression following Python's `re` library to each line and apply `<spec>` as its arguments and filter out those that don't match.
 * `inverse-re: ^bazooka gum$` will filter out matching lines.
 * `remove-re: \w+\s*=\s*` will remove every match of the pattern from all strings
@@ -156,7 +155,7 @@ For example:
 * `a-re:(5) <spec>`: will let through all lines that have a match and the 5 following lines if possible
 * `b-re:(5) <spec>`: will let through all lines that have a match and the 5 preceding lines if possible
 * `c-re:(5) <spec>`: will let through all lines that have a match and the 5 preceding and following lines if possible
-* `filter-empty` will remove all empty lines
+* `remove-empty` will remove all empty lines
 * `sh: <shell-command params>` will feed the lines as the standard input and outputs the lines produced by the shell command.
 
 An empty list fed into a filter should result in a failed `test-chain`.

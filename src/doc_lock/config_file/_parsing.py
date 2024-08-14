@@ -4,6 +4,7 @@ import tomllib
 from typing import Any
 
 from doc_lock.config_file._common import DocLockConfig
+from doc_lock.config_file._filters import _toml_to_line_filters
 from doc_lock.config_file._sources import _toml_to_sources
 from doc_lock.config_file._test_tags import _toml_to_test_tags
 
@@ -15,4 +16,8 @@ def parse_config(config_paths: Sequence[Path]) -> Sequence[DocLockConfig]:
 
 
 def _toml_to_config(relative_dir: Path, config_toml: Mapping[str, Any]) -> DocLockConfig:
-    return DocLockConfig(test_tags=_toml_to_test_tags(config_toml), sources=_toml_to_sources(relative_dir, config_toml))
+    return DocLockConfig(
+        test_tags=_toml_to_test_tags(config_toml),
+        sources=_toml_to_sources(relative_dir, config_toml),
+        line_filters=_toml_to_line_filters(config_toml),
+    )

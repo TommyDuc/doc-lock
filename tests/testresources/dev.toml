@@ -3,3 +3,13 @@ test-tags = ["crud", "documentation"]
 [sources.fs.crud-api-documentation]
 description = "Some external API from another silo in the organization"
 path = "dev_fs"
+
+[filters.doc-crud]
+lines-modifiers = [
+    "range: 5:10",
+    "trim: \"",
+    "remove-empty",
+    "sort-ascending",
+    "sort-descending",
+]
+
