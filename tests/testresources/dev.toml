@@ -21,3 +21,10 @@ description = "The CRUD routes from the documentation"
 sources = ["crud-api-documentation"]
 filters = ["doc-crud", "sort"]
 path = "crud.md"
+
+[tests.crud-routes]
+description = "Insure the CRUD routes from the documentation are the same than in the code"
+tags = ["documentation", "crud"]
+records = ["crud-api-reference", "code-crud-routes"]
+equality = true
+line-count = 4

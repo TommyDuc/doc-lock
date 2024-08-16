@@ -12,6 +12,7 @@ class DocLockConfig:
     sources: Mapping[str, "FileSystemSource"]
     line_filters: Mapping[str, "LineFilter"]
     records: Mapping[str, "Record"]
+    tests: Mapping[str, "Test"]
 
 
 @dataclass(frozen=True, kw_only=True, slots=True)
@@ -56,6 +57,16 @@ class Record:
     sources: Set[str]
     filters: Set[str]
     path: Path
+    description: str | None = None
+
+
+@dataclass(frozen=True, kw_only=True, slots=True)
+class Test:
+    name: str
+    tags: Set[str]
+    records: Set[str]
+    equality: bool = False
+    line_count: int | None = None
     description: str | None = None
 
 

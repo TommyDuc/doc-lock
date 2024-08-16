@@ -8,6 +8,7 @@ from doc_lock.config_file._filters import _toml_to_line_filters
 from doc_lock.config_file._record import _toml_to_records
 from doc_lock.config_file._sources import _toml_to_sources
 from doc_lock.config_file._test_tags import _toml_to_test_tags
+from doc_lock.config_file._tests import _toml_to_tests
 
 
 def parse_config(config_paths: Sequence[Path]) -> Sequence[DocLockConfig]:
@@ -22,4 +23,5 @@ def _toml_to_config(relative_dir: Path, config_toml: Mapping[str, Any]) -> DocLo
         sources=_toml_to_sources(relative_dir, config_toml),
         line_filters=_toml_to_line_filters(config_toml),
         records=_toml_to_records(config_toml),
+        tests=_toml_to_tests(config_toml),
     )

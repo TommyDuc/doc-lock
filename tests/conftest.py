@@ -7,6 +7,7 @@ from doc_lock.config_file._common import (
     LineFilter,
     RangeLineModifier,
     Record,
+    Test,
     TrimLineModifier,
     RemoveEmptyLineModifier,
     SortLineModifier,
@@ -55,6 +56,16 @@ def dev_config(resource_path_root: Path) -> DocLockConfig:
                 sources={"crud-api-documentation"},
                 filters={"doc-crud", "sort"},
                 path=Path("crud.md"),
+            ),
+        },
+        tests={
+            "crud-routes": Test(
+                name="crud-routes",
+                description="Insure the CRUD routes from the documentation are the same than in the code",
+                tags={"documentation", "crud"},
+                records={"crud-api-reference", "code-crud-routes"},
+                equality=True,
+                line_count=4,
             ),
         },
     )
