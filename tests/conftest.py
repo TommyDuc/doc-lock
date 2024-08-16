@@ -21,10 +21,10 @@ def dev_config_file(resource_path_root: Path) -> Path:
 @pytest.fixture()
 def dev_config(resource_path_root: Path) -> DocLockConfig:
     return DocLockConfig(
-        test_tags=[
+        test_tags={
             "crud",
             "documentation",
-        ],
+        },
         sources={
             "crud-api-documentation": FileSystemSource(
                 name="crud-api-documentation",

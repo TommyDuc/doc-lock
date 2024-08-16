@@ -8,7 +8,7 @@ T = TypeVar("T")
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class DocLockConfig:
-    test_tags: Sequence[str]
+    test_tags: Set[str]
     sources: Mapping[str, "FileSystemSource"]
     line_filters: Mapping[str, "LineFilter"]
     records: Mapping[str, "Record"]
