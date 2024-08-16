@@ -8,6 +8,7 @@ from doc_lock.config_file._common import (
     TrimLineModifier,
     RangeLineModifier,
     RemoveEmptyLineModifier,
+    Record,
 )
 
 
@@ -21,4 +22,5 @@ __all__ = [
     "TrimLineModifier",
     "RangeLineModifier",
     "RemoveEmptyLineModifier",
+    "Record",
 ]

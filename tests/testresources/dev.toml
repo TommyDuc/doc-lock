@@ -13,3 +13,11 @@ lines-modifiers = [
     "sort-descending",
 ]
 
+[filters.sort]
+lines-modifiers = ["sort-ascending"]
+
+[records.crud-api-reference]
+description = "The CRUD routes from the documentation"
+sources = ["crud-api-documentation"]
+filters = ["doc-crud", "sort"]
+path = "crud.md"

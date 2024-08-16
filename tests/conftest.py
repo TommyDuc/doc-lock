@@ -6,6 +6,7 @@ from doc_lock.config_file._common import (
     FileSystemSource,
     LineFilter,
     RangeLineModifier,
+    Record,
     TrimLineModifier,
     RemoveEmptyLineModifier,
     SortLineModifier,
@@ -41,6 +42,19 @@ def dev_config(resource_path_root: Path) -> DocLockConfig:
                     SortLineModifier("ascending"),
                     SortLineModifier("descending"),
                 ],
+            ),
+            "sort": LineFilter(
+                name="sort",
+                line_modifiers=[SortLineModifier("ascending")],
+            ),
+        },
+        records={
+            "crud-api-reference": Record(
+                name="crud-api-reference",
+                description="The CRUD routes from the documentation",
+                sources={"crud-api-documentation"},
+                filters={"doc-crud", "sort"},
+                path=Path("crud.md"),
             ),
         },
     )

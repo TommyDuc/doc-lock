@@ -1,4 +1,4 @@
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping, Sequence, Set
 from pathlib import Path
 from typing import Any, Literal, Type, TypeAlias, TypeVar
 from pydantic.dataclasses import dataclass
@@ -11,6 +11,7 @@ class DocLockConfig:
     test_tags: Sequence[str]
     sources: Mapping[str, "FileSystemSource"]
     line_filters: Mapping[str, "LineFilter"]
+    records: Mapping[str, "Record"]
 
 
 @dataclass(frozen=True, kw_only=True, slots=True)
@@ -47,6 +48,15 @@ class SortLineModifier:
 
 
 LineModifier: TypeAlias = RangeLineModifier | TrimLineModifier | RemoveEmptyLineModifier | SortLineModifier
+
+
+@dataclass(frozen=True, kw_only=True, slots=True)
+class Record:
+    name: str
+    sources: Set[str]
+    filters: Set[str]
+    path: Path
+    description: str | None = None
 
 
 def _try_get_from_toml_dict(toml_dict: Mapping[str, Any], key: str, type: Type[T]) -> T | None:
