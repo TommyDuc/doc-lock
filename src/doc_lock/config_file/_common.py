@@ -55,7 +55,7 @@ LineModifier: TypeAlias = RangeLineModifier | TrimLineModifier | RemoveEmptyLine
 class Record:
     name: str
     sources: Set[str]
-    filters: Set[str]
+    filters: Sequence[str]
     path: Path
     description: str | None = None
 

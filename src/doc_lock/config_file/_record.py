@@ -28,9 +28,6 @@ def _toml_to_record(name: str, record_toml: Mapping[str, Any]) -> Record:
     filters_list_toml = _try_get_from_toml_dict(record_toml, "filters", list)
     if filters_list_toml is None or not all(isinstance(s, str) for s in filters_list_toml):
         raise ValueError(f"Invalid .records.{name}.filters, must be a list of strings: '{filters_list_toml}'")
-    filters_set = set(filters_list_toml)
-    if len(filters_set) != len(filters_list_toml):
-        raise ValueError(f"Invalid .records.{name}.filters, non-unique elements: '{filters_list_toml}'")
 
     path_toml = _try_get_from_toml_dict(record_toml, "path", str)
     if not path_toml:
@@ -40,6 +37,6 @@ def _toml_to_record(name: str, record_toml: Mapping[str, Any]) -> Record:
         name=name,
         description=description_toml,
         sources=sources_set,
-        filters=filters_set,
+        filters=filters_list_toml,
         path=Path(path_toml),
     )

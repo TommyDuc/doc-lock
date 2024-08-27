@@ -54,7 +54,7 @@ def dev_config(resource_path_root: Path) -> DocLockConfig:
                 name="crud-api-reference",
                 description="The CRUD routes from the documentation",
                 sources={"crud-api-documentation"},
-                filters={"doc-crud", "sort"},
+                filters=["doc-crud", "sort"],
                 path=Path("crud.md"),
             ),
         },
