@@ -30,13 +30,13 @@ class LineFilter:
 
 @dataclass(frozen=True, slots=True)
 class RangeLineModifier:
-    first_line: int | None
-    last_line: int | None
+    first_line: int | None = None
+    last_line: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
 class TrimLineModifier:
-    chars: str | None
+    chars: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
