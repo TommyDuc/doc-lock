@@ -4,11 +4,11 @@ import tomllib
 from typing import Any
 
 from doc_lock.config_file._common import DocLockConfig
-from doc_lock.config_file._filters import _toml_to_line_filters
-from doc_lock.config_file._record import _toml_to_records
-from doc_lock.config_file._sources import _toml_to_sources
-from doc_lock.config_file._test_tags import _toml_to_test_tags
-from doc_lock.config_file._tests import _toml_to_tests
+from doc_lock.config_file._filters import toml_to_line_filters
+from doc_lock.config_file._record import toml_to_records
+from doc_lock.config_file._sources import toml_to_sources
+from doc_lock.config_file._test_tags import toml_to_test_tags
+from doc_lock.config_file._tests import toml_to_tests
 
 
 def parse_config(config_paths: Sequence[Path]) -> Sequence[DocLockConfig]:
@@ -19,9 +19,9 @@ def parse_config(config_paths: Sequence[Path]) -> Sequence[DocLockConfig]:
 
 def _toml_to_config(relative_dir: Path, config_toml: Mapping[str, Any]) -> DocLockConfig:
     return DocLockConfig(
-        test_tags=_toml_to_test_tags(config_toml),
-        sources=_toml_to_sources(relative_dir, config_toml),
-        line_filters=_toml_to_line_filters(config_toml),
-        records=_toml_to_records(config_toml),
-        tests=_toml_to_tests(config_toml),
+        test_tags=toml_to_test_tags(config_toml),
+        sources=toml_to_sources(relative_dir, config_toml),
+        line_filters=toml_to_line_filters(config_toml),
+        records=toml_to_records(config_toml),
+        tests=toml_to_tests(config_toml),
     )

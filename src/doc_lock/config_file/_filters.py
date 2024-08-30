@@ -12,7 +12,7 @@ from doc_lock.config_file._common import (
 )
 
 
-def _toml_to_line_filters(config_toml: Mapping[str, Any]) -> Mapping[str, LineFilter]:
+def toml_to_line_filters(config_toml: Mapping[str, Any]) -> Mapping[str, LineFilter]:
     filters_toml = _try_get_from_toml_dict(config_toml, "filters", dict)
     if not filters_toml:
         raise TypeError("Invalid field '.filters'")

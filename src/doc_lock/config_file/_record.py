@@ -5,7 +5,7 @@ from typing import Any
 from doc_lock.config_file._common import Record, _try_get_from_toml_dict
 
 
-def _toml_to_records(config_toml: Mapping[str, Any]) -> Mapping[str, Record]:
+def toml_to_records(config_toml: Mapping[str, Any]) -> Mapping[str, Record]:
     filters_toml = _try_get_from_toml_dict(config_toml, "records", dict)
     if not filters_toml:
         raise ValueError("Invalid field '.records'")

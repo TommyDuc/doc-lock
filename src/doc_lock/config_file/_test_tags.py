@@ -2,7 +2,7 @@ from collections.abc import Mapping, Sequence, Set
 from typing import Any
 
 
-def _toml_to_test_tags(config_toml: Mapping[str, Any]) -> Set[str]:
+def toml_to_test_tags(config_toml: Mapping[str, Any]) -> Set[str]:
     toml_test_tags = config_toml.get("test-tags")
     if toml_test_tags is None or toml_test_tags == []:
         return {"default"}

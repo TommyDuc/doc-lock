@@ -5,7 +5,7 @@ from typing import Any
 from doc_lock.config_file._common import FileSystemSource, _try_get_from_toml_dict
 
 
-def _toml_to_sources(relative_dir: Path, config_toml: Mapping[str, Any]) -> Mapping[str, FileSystemSource]:
+def toml_to_sources(relative_dir: Path, config_toml: Mapping[str, Any]) -> Mapping[str, FileSystemSource]:
     sources_toml = _try_get_from_toml_dict(config_toml, "sources", dict)
     if sources_toml is None:
         raise TypeError("Invalid field '.sources'")

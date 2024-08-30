@@ -4,7 +4,7 @@ from typing import Any
 from doc_lock.config_file._common import Test, _try_get_from_toml_dict
 
 
-def _toml_to_tests(config_toml: Mapping[str, Any]) -> Mapping[str, Test]:
+def toml_to_tests(config_toml: Mapping[str, Any]) -> Mapping[str, Test]:
     tests_toml = _try_get_from_toml_dict(config_toml, "tests", dict)
     if not tests_toml:
         raise ValueError("Invalid '.tests'")
