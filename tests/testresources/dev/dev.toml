@@ -2,7 +2,7 @@ test-tags = ["crud", "documentation"]
 
 [sources.fs.crud-api-documentation]
 description = "Some external API from another silo in the organization"
-path = "dev_fs"
+path = ""
 
 [filters.doc-crud]
 lines-modifiers = [

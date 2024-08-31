@@ -15,23 +15,50 @@ from doc_lock.config_file._common import (
 
 
 @pytest.fixture()
-def dev_config_file(resource_path_root: Path) -> Path:
-    return resource_path_root / "dev.toml"
+def dev_resource_path(resource_path_root: Path) -> Path:
+    return resource_path_root / "dev"
 
 
 @pytest.fixture()
-def dev_config(resource_path_root: Path) -> DocLockConfig:
+def dev_config_file(dev_resource_path: Path) -> Path:
+    return dev_resource_path / "dev.toml"
+
+
+@pytest.fixture()
+def dev_crud_md_path(dev_resource_path: Path) -> Path:
+    p = dev_resource_path / "crud.md"
+    return p
+
+
+@pytest.fixture()
+def crud_fs_source(dev_resource_path: Path) -> FileSystemSource:
+    return FileSystemSource(
+        name="crud-api-documentation",
+        description="Some external API from another silo in the organization",
+        path=dev_resource_path.absolute(),
+    )
+
+
+@pytest.fixture()
+def crud_fs_record() -> Record:
+    return Record(
+        name="crud-api-reference",
+        description="The CRUD routes from the documentation",
+        sources={"crud-api-documentation"},
+        filters=["doc-crud", "sort"],
+        path=Path("crud.md"),
+    )
+
+
+@pytest.fixture()
+def dev_config(crud_fs_source: FileSystemSource, crud_fs_record: Record) -> DocLockConfig:
     return DocLockConfig(
         test_tags={
             "crud",
             "documentation",
         },
         sources={
-            "crud-api-documentation": FileSystemSource(
-                name="crud-api-documentation",
-                description="Some external API from another silo in the organization",
-                path=resource_path_root.absolute() / "dev_fs",
-            ),
+            crud_fs_source.name: crud_fs_source,
         },
         line_filters={
             "doc-crud": LineFilter(
@@ -50,13 +77,7 @@ def dev_config(resource_path_root: Path) -> DocLockConfig:
             ),
         },
         records={
-            "crud-api-reference": Record(
-                name="crud-api-reference",
-                description="The CRUD routes from the documentation",
-                sources={"crud-api-documentation"},
-                filters=["doc-crud", "sort"],
-                path=Path("crud.md"),
-            ),
+            crud_fs_record.name: crud_fs_record,
         },
         tests={
             "crud-routes": Test(
