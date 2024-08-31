@@ -30,6 +30,8 @@ def _toml_sources_to_file_system_source(
 
     if path_str is None:
         raise ValueError(f"Invalid field '{field_toml_path}'")
+    if path_str == "":
+        path_str = str(relative_dir)
     path = Path(path_str)
     if not path.is_absolute():
         path = relative_dir / path
