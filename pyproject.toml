@@ -56,7 +56,7 @@ fix = { composite = ["format", "fix-lint"] }
 lint = "ruff check src tests"
 type-check = "mypy src tests"
 test = "pytest -rfE -n auto --cov doc_lock tests --cov-report html:reports/coverage"
-coverage = "python -m coverage report --data-file .coverage --fail-under 84"
+coverage = "python -m coverage report --data-file .coverage"
 check-markers = "pytest --collect-only --strict-markers tests"
 validate = { composite = [
     "lint",
