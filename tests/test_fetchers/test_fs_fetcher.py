@@ -3,8 +3,8 @@ from pathlib import Path
 import pytest
 
 from doc_lock.config_file._common import DocLockConfig, FileSystemSource, Record
-from doc_lock.fetchers._fs_fetcher import get_record_lines_by_source
 from dataclasses import replace
+from doc_lock.fetchers._fs_fetcher import _get_record_lines_by_source
 
 
 class Test_get_record_lines_by_source:
