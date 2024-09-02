@@ -1,4 +1,4 @@
-from doc_lock.config_file._config_types import try_get_from_toml_dict
+from doc_lock.config_file._common import try_get_from_toml_dict
 
 
 def test_try_get_from_toml_dict() -> None:

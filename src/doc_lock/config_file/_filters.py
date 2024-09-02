@@ -2,6 +2,7 @@ import re
 from collections.abc import Mapping
 from typing import Any
 
+from doc_lock.config_file._common import try_get_from_toml_dict
 from doc_lock.config_file._config_types import (
     LineFilterConfig,
     LineModifierConfig,
@@ -9,7 +10,6 @@ from doc_lock.config_file._config_types import (
     RemoveEmptyLineModifierConfig,
     SortLineModifierConfig,
     TrimLineModifierConfig,
-    try_get_from_toml_dict,
 )
 
 

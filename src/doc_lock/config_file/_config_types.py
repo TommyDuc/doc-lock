@@ -1,10 +1,8 @@
 from collections.abc import Mapping, Sequence, Set
 from pathlib import Path
-from typing import Any, Literal, Type, TypeAlias, TypeVar
+from typing import Literal, TypeAlias
 
 from pydantic.dataclasses import dataclass
-
-T = TypeVar("T")
 
 
 @dataclass(frozen=True, kw_only=True, slots=True)
@@ -71,10 +69,3 @@ class TestConfig:
     equality: bool = False
     line_count: int | None = None
     description: str | None = None
-
-
-def try_get_from_toml_dict(toml_dict: Mapping[str, Any], key: str, type: Type[T]) -> T | None:
-    o = toml_dict.get(key)
-    if isinstance(o, type):
-        return o
-    return None

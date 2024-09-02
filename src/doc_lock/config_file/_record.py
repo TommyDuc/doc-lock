@@ -2,7 +2,8 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from doc_lock.config_file._config_types import RecordConfig, try_get_from_toml_dict
+from doc_lock.config_file._common import try_get_from_toml_dict
+from doc_lock.config_file._config_types import RecordConfig
 
 
 def toml_to_records(config_toml: Mapping[str, Any]) -> Mapping[str, RecordConfig]:

@@ -1,7 +1,8 @@
 from collections.abc import Mapping
 from typing import Any
 
-from doc_lock.config_file._config_types import TestConfig, try_get_from_toml_dict
+from doc_lock.config_file._common import try_get_from_toml_dict
+from doc_lock.config_file._config_types import TestConfig
 
 
 def toml_to_tests(config_toml: Mapping[str, Any]) -> Mapping[str, TestConfig]:

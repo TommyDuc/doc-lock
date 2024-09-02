@@ -2,7 +2,8 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from doc_lock.config_file._config_types import FileSystemSourceConfig, try_get_from_toml_dict
+from doc_lock.config_file._common import try_get_from_toml_dict
+from doc_lock.config_file._config_types import FileSystemSourceConfig
 
 
 def toml_to_sources(relative_dir: Path, config_toml: Mapping[str, Any]) -> Mapping[str, FileSystemSourceConfig]:
