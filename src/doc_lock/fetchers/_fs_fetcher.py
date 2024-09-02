@@ -1,10 +1,10 @@
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 
 from doc_lock.config_file._config_types import DocLockConfig
 
 
 def get_record_lines(
-    config: DocLockConfig, record_name: str, sources_name: Sequence[str]
+    config: DocLockConfig, record_name: str, sources_name: Collection[str]
 ) -> Mapping[str, Sequence[str]]:
     if record_name not in config.records:
         raise KeyError(f"Could not find record '{record_name}'")
