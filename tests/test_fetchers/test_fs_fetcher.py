@@ -45,7 +45,7 @@ class Test_get_record_lines:
         self, dev_config: DocLockConfig, record_name: str, source_name: str, crud_md_lines: Sequence[str]
     ) -> None:
         returned = get_record_lines(config=dev_config, record_name=record_name, sources_name=[source_name])
-        assert returned == [crud_md_lines]
+        assert returned == {source_name: crud_md_lines}
 
 
 class Test_get_record_lines_by_source:
