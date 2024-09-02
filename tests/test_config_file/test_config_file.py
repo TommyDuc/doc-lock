@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from doc_lock.config_file._common import DocLockConfig
+from doc_lock.config_file._config_types import DocLockConfig
 from doc_lock.config_file._parsing import parse_config
 
 

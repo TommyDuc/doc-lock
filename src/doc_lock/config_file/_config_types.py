@@ -1,6 +1,7 @@
 from collections.abc import Mapping, Sequence, Set
 from pathlib import Path
 from typing import Any, Literal, Type, TypeAlias, TypeVar
+
 from pydantic.dataclasses import dataclass
 
 T = TypeVar("T")
@@ -70,7 +71,7 @@ class Test:
     description: str | None = None
 
 
-def _try_get_from_toml_dict(toml_dict: Mapping[str, Any], key: str, type: Type[T]) -> T | None:
+def try_get_from_toml_dict(toml_dict: Mapping[str, Any], key: str, type: Type[T]) -> T | None:
     o = toml_dict.get(key)
     if isinstance(o, type):
         return o

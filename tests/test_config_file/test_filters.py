@@ -1,5 +1,6 @@
 import pytest
-from doc_lock.config_file._common import RangeLineModifier
+
+from doc_lock.config_file._config_types import RangeLineModifier
 from doc_lock.config_file._filters import _parse_range
 
 

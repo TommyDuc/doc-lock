@@ -1,9 +1,9 @@
+import tomllib
 from collections.abc import Mapping, Sequence
 from pathlib import Path
-import tomllib
 from typing import Any
 
-from doc_lock.config_file._common import DocLockConfig
+from doc_lock.config_file._config_types import DocLockConfig
 from doc_lock.config_file._filters import toml_to_line_filters
 from doc_lock.config_file._record import toml_to_records
 from doc_lock.config_file._sources import toml_to_sources

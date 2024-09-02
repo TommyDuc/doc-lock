@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from doc_lock.config_file._common import DocLockConfig, FileSystemSource, Record
+from doc_lock.config_file._config_types import DocLockConfig, FileSystemSource, Record
 from doc_lock.fetchers._fs_fetcher import _get_record_lines_by_source, get_record_lines
 
 
@@ -37,9 +37,7 @@ def crud_md_lines() -> Sequence[str]:
 
 
 class Test_get_record_lines:
-    def test_non_existing_record_raises_key_error(
-        self, dev_config: DocLockConfig, source_name: str, crud_md_lines: Sequence[str]
-    ) -> None:
+    def test_non_existing_record_raises_key_error(self, dev_config: DocLockConfig, source_name: str) -> None:
         with pytest.raises(KeyError):
             get_record_lines(config=dev_config, record_name="not-a-record", sources_name=[source_name])
 

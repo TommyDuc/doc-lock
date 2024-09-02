@@ -1,6 +1,11 @@
 from collections.abc import Sequence
 
-from doc_lock.config_file._common import RangeLineModifier, RemoveEmptyLineModifier, SortLineModifier, TrimLineModifier
+from doc_lock.config_file._config_types import (
+    RangeLineModifier,
+    RemoveEmptyLineModifier,
+    SortLineModifier,
+    TrimLineModifier,
+)
 
 
 def apply_sort_modifier(lines: Sequence[str], sort_modifier: SortLineModifier) -> Sequence[str]:

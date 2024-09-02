@@ -1,11 +1,11 @@
 from collections.abc import Mapping
 from typing import Any
 
-from doc_lock.config_file._common import Test, _try_get_from_toml_dict
+from doc_lock.config_file._config_types import Test, try_get_from_toml_dict
 
 
 def toml_to_tests(config_toml: Mapping[str, Any]) -> Mapping[str, Test]:
-    tests_toml = _try_get_from_toml_dict(config_toml, "tests", dict)
+    tests_toml = try_get_from_toml_dict(config_toml, "tests", dict)
     if not tests_toml:
         raise ValueError("Invalid '.tests'")
 
@@ -13,11 +13,11 @@ def toml_to_tests(config_toml: Mapping[str, Any]) -> Mapping[str, Test]:
 
 
 def _toml_to_test(name: str, test_toml: Mapping[str, Any]) -> Test:
-    description_toml = _try_get_from_toml_dict(test_toml, "description", str)
+    description_toml = try_get_from_toml_dict(test_toml, "description", str)
     if description_toml is not None and not isinstance(description_toml, str):
         raise ValueError(f"Invalid '.tests.{name}.description': '{description_toml}'")
 
-    tags_list = _try_get_from_toml_dict(test_toml, "tags", list)
+    tags_list = try_get_from_toml_dict(test_toml, "tags", list)
     tags_list = ["default"] if not tags_list else tags_list
     if not all(isinstance(s, str) for s in tags_list):
         raise ValueError(f"Invalid '.tests.{name}.tags': '{tags_list}'")
@@ -25,7 +25,7 @@ def _toml_to_test(name: str, test_toml: Mapping[str, Any]) -> Test:
     if len(tags_set) != len(tags_list):
         raise ValueError(f"Invalid '.tests.{name}.tags', non-unique tags: '{tags_list}'")
 
-    records_list = _try_get_from_toml_dict(test_toml, "records", list)
+    records_list = try_get_from_toml_dict(test_toml, "records", list)
     if not records_list:
         raise ValueError(f"Invalid '.tests.{name}.records': '{records_list}'")
     if not all(isinstance(s, str) for s in records_list):

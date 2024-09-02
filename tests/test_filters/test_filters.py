@@ -1,5 +1,11 @@
 import pytest
-from doc_lock.config_file._common import RangeLineModifier, RemoveEmptyLineModifier, SortLineModifier, TrimLineModifier
+
+from doc_lock.config_file._config_types import (
+    RangeLineModifier,
+    RemoveEmptyLineModifier,
+    SortLineModifier,
+    TrimLineModifier,
+)
 from doc_lock.filters._common import (
     apply_range_modifier,
     apply_remove_empty_lines_modifier,

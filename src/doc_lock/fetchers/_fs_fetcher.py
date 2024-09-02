@@ -1,5 +1,6 @@
 from collections.abc import Sequence
-from doc_lock.config_file._common import DocLockConfig
+
+from doc_lock.config_file._config_types import DocLockConfig
 
 
 def get_record_lines(config: DocLockConfig, record_name: str, sources_name: Sequence[str]) -> Sequence[Sequence[str]]:

@@ -1,17 +1,18 @@
 from pathlib import Path
+
 import pytest
 
-from doc_lock.config_file._parsing import DocLockConfig
-from doc_lock.config_file._common import (
+from doc_lock.config_file._config_types import (
     FileSystemSource,
     LineFilter,
     RangeLineModifier,
     Record,
-    Test,
-    TrimLineModifier,
     RemoveEmptyLineModifier,
     SortLineModifier,
+    Test,
+    TrimLineModifier,
 )
+from doc_lock.config_file._parsing import DocLockConfig
 
 
 @pytest.fixture()

@@ -1,19 +1,20 @@
 import re
 from collections.abc import Mapping
 from typing import Any
-from doc_lock.config_file._common import (
+
+from doc_lock.config_file._config_types import (
     LineFilter,
     LineModifier,
     RangeLineModifier,
     RemoveEmptyLineModifier,
     SortLineModifier,
     TrimLineModifier,
-    _try_get_from_toml_dict,
+    try_get_from_toml_dict,
 )
 
 
 def toml_to_line_filters(config_toml: Mapping[str, Any]) -> Mapping[str, LineFilter]:
-    filters_toml = _try_get_from_toml_dict(config_toml, "filters", dict)
+    filters_toml = try_get_from_toml_dict(config_toml, "filters", dict)
     if not filters_toml:
         raise TypeError("Invalid field '.filters'")
 
@@ -21,7 +22,7 @@ def toml_to_line_filters(config_toml: Mapping[str, Any]) -> Mapping[str, LineFil
 
 
 def _toml_line_filters_to_line_filter(name: str, line_filters_toml: Mapping[str, Any]) -> LineFilter:
-    filters_field_toml = _try_get_from_toml_dict(line_filters_toml, "lines-modifiers", list)
+    filters_field_toml = try_get_from_toml_dict(line_filters_toml, "lines-modifiers", list)
     if not filters_field_toml:
         raise TypeError(f"Invalid field: '.filters.{name}.lines-modifiers'")
     return LineFilter(name, [_toml_line_modifier_to_line_modifier(m) for m in filters_field_toml])
