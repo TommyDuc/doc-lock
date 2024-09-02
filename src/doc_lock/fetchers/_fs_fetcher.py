@@ -2,8 +2,12 @@ from collections.abc import Sequence
 from doc_lock.config_file._common import DocLockConfig
 
 
+def get_record_lines(config: DocLockConfig, record_name: str, sources_name: Sequence[str]) -> Sequence[Sequence[str]]:
     if record_name not in config.records:
         raise KeyError(f"Could not find record '{record_name}'")
+    return [_get_record_lines_by_source(config, record_name, source_name) for source_name in sources_name]
+
+
 def _get_record_lines_by_source(config: DocLockConfig, record_name: str, source_name: str) -> Sequence[str]:
     if source_name not in config.sources:
         raise KeyError(f"Could not find source '{source_name}'")
