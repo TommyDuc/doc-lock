@@ -10,50 +10,52 @@ T = TypeVar("T")
 @dataclass(frozen=True, kw_only=True, slots=True)
 class DocLockConfig:
     test_tags: Set[str]
-    sources: Mapping[str, "FileSystemSource"]
-    line_filters: Mapping[str, "LineFilter"]
-    records: Mapping[str, "Record"]
-    tests: Mapping[str, "Test"]
+    sources: Mapping[str, "FileSystemSourceConfig"]
+    line_filters: Mapping[str, "LineFilterConfig"]
+    records: Mapping[str, "RecordConfig"]
+    tests: Mapping[str, "TestConfig"]
 
 
 @dataclass(frozen=True, kw_only=True, slots=True)
-class FileSystemSource:
+class FileSystemSourceConfig:
     path: Path
     name: str
     description: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
-class LineFilter:
+class LineFilterConfig:
     name: str
-    line_modifiers: Sequence["LineModifier"]
+    line_modifiers: Sequence["LineModifierConfig"]
 
 
 @dataclass(frozen=True, slots=True)
-class RangeLineModifier:
+class RangeLineModifierConfig:
     first_line: int | None = None
     last_line: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
-class TrimLineModifier:
+class TrimLineModifierConfig:
     chars: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
-class RemoveEmptyLineModifier: ...
+class RemoveEmptyLineModifierConfig: ...
 
 
 @dataclass(frozen=True, slots=True)
-class SortLineModifier:
+class SortLineModifierConfig:
     order: Literal["ascending", "descending"]
 
 
-LineModifier: TypeAlias = RangeLineModifier | TrimLineModifier | RemoveEmptyLineModifier | SortLineModifier
+LineModifierConfig: TypeAlias = (
+    RangeLineModifierConfig | TrimLineModifierConfig | RemoveEmptyLineModifierConfig | SortLineModifierConfig
+)
 
 
 @dataclass(frozen=True, kw_only=True, slots=True)
-class Record:
+class RecordConfig:
     name: str
     sources: Set[str]
     filters: Sequence[str]
@@ -62,7 +64,7 @@ class Record:
 
 
 @dataclass(frozen=True, kw_only=True, slots=True)
-class Test:
+class TestConfig:
     name: str
     tags: Set[str]
     records: Set[str]

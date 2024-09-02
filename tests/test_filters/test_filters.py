@@ -1,10 +1,10 @@
 import pytest
 
 from doc_lock.config_file._config_types import (
-    RangeLineModifier,
-    RemoveEmptyLineModifier,
-    SortLineModifier,
-    TrimLineModifier,
+    RangeLineModifierConfig,
+    RemoveEmptyLineModifierConfig,
+    SortLineModifierConfig,
+    TrimLineModifierConfig,
 )
 from doc_lock.filters._common import (
     apply_range_modifier,
@@ -16,25 +16,25 @@ from doc_lock.filters._common import (
 
 class Test_apply_sort_modifier:
     def test_no_lines(self) -> None:
-        assert apply_sort_modifier([], SortLineModifier(order="ascending")) == []
-        assert apply_sort_modifier([], SortLineModifier(order="descending")) == []
+        assert apply_sort_modifier([], SortLineModifierConfig(order="ascending")) == []
+        assert apply_sort_modifier([], SortLineModifierConfig(order="descending")) == []
 
     def test_sort_ascending(self) -> None:
         lines = ["b", "a", "c"]
-        assert apply_sort_modifier(lines, SortLineModifier(order="ascending")) == ["a", "b", "c"]
+        assert apply_sort_modifier(lines, SortLineModifierConfig(order="ascending")) == ["a", "b", "c"]
 
     def test_sort_descending(self) -> None:
         lines = ["b", "a", "c"]
-        assert apply_sort_modifier(lines, SortLineModifier(order="descending")) == ["c", "b", "a"]
+        assert apply_sort_modifier(lines, SortLineModifierConfig(order="descending")) == ["c", "b", "a"]
 
 
 class Test_apply_remove_empty_lines_modifier:
     def test_no_lines(self) -> None:
-        assert apply_remove_empty_lines_modifier([], RemoveEmptyLineModifier()) == []
+        assert apply_remove_empty_lines_modifier([], RemoveEmptyLineModifierConfig()) == []
 
     def test_happy_path(self) -> None:
         lines = ["", "a", " ", "", "\t", "\n"]
-        assert apply_remove_empty_lines_modifier(lines, RemoveEmptyLineModifier()) == ["a", " ", "\t", "\n"]
+        assert apply_remove_empty_lines_modifier(lines, RemoveEmptyLineModifierConfig()) == ["a", " ", "\t", "\n"]
 
 
 class Test_apply_range_modifier:
@@ -53,7 +53,7 @@ class Test_apply_range_modifier:
     )
     def test_index_error(self, lines: list[str], first_line: int, last_line: int) -> None:
         with pytest.raises(IndexError):
-            apply_range_modifier(lines, RangeLineModifier(first_line, last_line))
+            apply_range_modifier(lines, RangeLineModifierConfig(first_line, last_line))
 
     @pytest.mark.parametrize(
         ["lines", "first_line", "last_line", "expected"],
@@ -69,17 +69,17 @@ class Test_apply_range_modifier:
         ],
     )
     def test_happy_path(self, lines: list[str], first_line: int, last_line: int, expected: list[str]) -> None:
-        returned = apply_range_modifier(lines, RangeLineModifier(first_line, last_line))
+        returned = apply_range_modifier(lines, RangeLineModifierConfig(first_line, last_line))
         assert expected == returned
 
 
 class Test_apply_trim_modifier:
     def test_no_lines(self) -> None:
-        assert apply_trim_modifier([], TrimLineModifier()) == []
-        assert apply_trim_modifier([], TrimLineModifier(" ")) == []
+        assert apply_trim_modifier([], TrimLineModifierConfig()) == []
+        assert apply_trim_modifier([], TrimLineModifierConfig(" ")) == []
 
     def test_default_trim(self) -> None:
-        assert apply_trim_modifier([" a ", " b", "c "], TrimLineModifier()) == ["a", "b", "c"]
+        assert apply_trim_modifier([" a ", " b", "c "], TrimLineModifierConfig()) == ["a", "b", "c"]
 
     def test_non_default_trim(self) -> None:
-        assert apply_trim_modifier([" \t\n", " a "], TrimLineModifier(" \n\t")) == ["", "a"]
+        assert apply_trim_modifier([" \t\n", " a "], TrimLineModifierConfig(" \n\t")) == ["", "a"]

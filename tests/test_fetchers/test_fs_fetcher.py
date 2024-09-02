@@ -4,17 +4,17 @@ from pathlib import Path
 
 import pytest
 
-from doc_lock.config_file._config_types import DocLockConfig, FileSystemSource, Record
+from doc_lock.config_file._config_types import DocLockConfig, FileSystemSourceConfig, RecordConfig
 from doc_lock.fetchers._fs_fetcher import _get_record_lines_by_source, get_record_lines
 
 
 @pytest.fixture()
-def source_name(crud_fs_source: FileSystemSource) -> str:
+def source_name(crud_fs_source: FileSystemSourceConfig) -> str:
     return crud_fs_source.name
 
 
 @pytest.fixture()
-def record_name(crud_fs_record: Record) -> str:
+def record_name(crud_fs_record: RecordConfig) -> str:
     return crud_fs_record.name
 
 

@@ -3,14 +3,14 @@ from pathlib import Path
 import pytest
 
 from doc_lock.config_file._config_types import (
-    FileSystemSource,
-    LineFilter,
-    RangeLineModifier,
-    Record,
-    RemoveEmptyLineModifier,
-    SortLineModifier,
-    Test,
-    TrimLineModifier,
+    FileSystemSourceConfig,
+    LineFilterConfig,
+    RangeLineModifierConfig,
+    RecordConfig,
+    RemoveEmptyLineModifierConfig,
+    SortLineModifierConfig,
+    TestConfig,
+    TrimLineModifierConfig,
 )
 from doc_lock.config_file._parsing import DocLockConfig
 
@@ -32,8 +32,8 @@ def dev_crud_md_path(dev_resource_path: Path) -> Path:
 
 
 @pytest.fixture()
-def crud_fs_source(dev_resource_path: Path) -> FileSystemSource:
-    return FileSystemSource(
+def crud_fs_source(dev_resource_path: Path) -> FileSystemSourceConfig:
+    return FileSystemSourceConfig(
         name="crud-api-documentation",
         description="Some external API from another silo in the organization",
         path=dev_resource_path.absolute(),
@@ -41,8 +41,8 @@ def crud_fs_source(dev_resource_path: Path) -> FileSystemSource:
 
 
 @pytest.fixture()
-def crud_fs_record() -> Record:
-    return Record(
+def crud_fs_record() -> RecordConfig:
+    return RecordConfig(
         name="crud-api-reference",
         description="The CRUD routes from the documentation",
         sources={"crud-api-documentation"},
@@ -52,7 +52,7 @@ def crud_fs_record() -> Record:
 
 
 @pytest.fixture()
-def dev_config(crud_fs_source: FileSystemSource, crud_fs_record: Record) -> DocLockConfig:
+def dev_config(crud_fs_source: FileSystemSourceConfig, crud_fs_record: RecordConfig) -> DocLockConfig:
     return DocLockConfig(
         test_tags={
             "crud",
@@ -62,26 +62,26 @@ def dev_config(crud_fs_source: FileSystemSource, crud_fs_record: Record) -> DocL
             crud_fs_source.name: crud_fs_source,
         },
         line_filters={
-            "doc-crud": LineFilter(
+            "doc-crud": LineFilterConfig(
                 name="doc-crud",
                 line_modifiers=[
-                    RangeLineModifier(5, 10),
-                    TrimLineModifier('"'),
-                    RemoveEmptyLineModifier(),
-                    SortLineModifier("ascending"),
-                    SortLineModifier("descending"),
+                    RangeLineModifierConfig(5, 10),
+                    TrimLineModifierConfig('"'),
+                    RemoveEmptyLineModifierConfig(),
+                    SortLineModifierConfig("ascending"),
+                    SortLineModifierConfig("descending"),
                 ],
             ),
-            "sort": LineFilter(
+            "sort": LineFilterConfig(
                 name="sort",
-                line_modifiers=[SortLineModifier("ascending")],
+                line_modifiers=[SortLineModifierConfig("ascending")],
             ),
         },
         records={
             crud_fs_record.name: crud_fs_record,
         },
         tests={
-            "crud-routes": Test(
+            "crud-routes": TestConfig(
                 name="crud-routes",
                 description="Insure the CRUD routes from the documentation are the same than in the code",
                 tags={"documentation", "crud"},

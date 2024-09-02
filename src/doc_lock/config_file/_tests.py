@@ -1,10 +1,10 @@
 from collections.abc import Mapping
 from typing import Any
 
-from doc_lock.config_file._config_types import Test, try_get_from_toml_dict
+from doc_lock.config_file._config_types import TestConfig, try_get_from_toml_dict
 
 
-def toml_to_tests(config_toml: Mapping[str, Any]) -> Mapping[str, Test]:
+def toml_to_tests(config_toml: Mapping[str, Any]) -> Mapping[str, TestConfig]:
     tests_toml = try_get_from_toml_dict(config_toml, "tests", dict)
     if not tests_toml:
         raise ValueError("Invalid '.tests'")
@@ -12,7 +12,7 @@ def toml_to_tests(config_toml: Mapping[str, Any]) -> Mapping[str, Test]:
     return {k: _toml_to_test(k, v) for k, v in tests_toml.items()}
 
 
-def _toml_to_test(name: str, test_toml: Mapping[str, Any]) -> Test:
+def _toml_to_test(name: str, test_toml: Mapping[str, Any]) -> TestConfig:
     description_toml = try_get_from_toml_dict(test_toml, "description", str)
     if description_toml is not None and not isinstance(description_toml, str):
         raise ValueError(f"Invalid '.tests.{name}.description': '{description_toml}'")
@@ -47,7 +47,7 @@ def _toml_to_test(name: str, test_toml: Mapping[str, Any]) -> Test:
             f"Invalid '.tests.{name}.line-count, line-count must be greater than 1 but was {line_count_toml}"
         )
 
-    return Test(
+    return TestConfig(
         name=name,
         description=description_toml,
         tags=tags_set,

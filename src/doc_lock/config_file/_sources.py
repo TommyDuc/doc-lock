@@ -2,10 +2,10 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from doc_lock.config_file._config_types import FileSystemSource, try_get_from_toml_dict
+from doc_lock.config_file._config_types import FileSystemSourceConfig, try_get_from_toml_dict
 
 
-def toml_to_sources(relative_dir: Path, config_toml: Mapping[str, Any]) -> Mapping[str, FileSystemSource]:
+def toml_to_sources(relative_dir: Path, config_toml: Mapping[str, Any]) -> Mapping[str, FileSystemSourceConfig]:
     sources_toml = try_get_from_toml_dict(config_toml, "sources", dict)
     if sources_toml is None:
         raise TypeError("Invalid field '.sources'")
@@ -23,7 +23,7 @@ def toml_to_sources(relative_dir: Path, config_toml: Mapping[str, Any]) -> Mappi
 
 def _toml_sources_to_file_system_source(
     relative_dir: Path, name: str, sources_toml: Mapping[str, Any]
-) -> FileSystemSource:
+) -> FileSystemSourceConfig:
     path_str = try_get_from_toml_dict(sources_toml, "path", str)
     description = try_get_from_toml_dict(sources_toml, "description", str)
     field_toml_path = f".sources.fs.{name}.path"
@@ -38,7 +38,7 @@ def _toml_sources_to_file_system_source(
     if not path.is_dir():
         raise NotADirectoryError(f"Field '{field_toml_path}' ({path}) is not a directory")
 
-    return FileSystemSource(
+    return FileSystemSourceConfig(
         name=name,
         path=path,
         description=description,

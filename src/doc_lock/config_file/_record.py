@@ -2,10 +2,10 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from doc_lock.config_file._config_types import Record, try_get_from_toml_dict
+from doc_lock.config_file._config_types import RecordConfig, try_get_from_toml_dict
 
 
-def toml_to_records(config_toml: Mapping[str, Any]) -> Mapping[str, Record]:
+def toml_to_records(config_toml: Mapping[str, Any]) -> Mapping[str, RecordConfig]:
     filters_toml = try_get_from_toml_dict(config_toml, "records", dict)
     if not filters_toml:
         raise ValueError("Invalid field '.records'")
@@ -13,7 +13,7 @@ def toml_to_records(config_toml: Mapping[str, Any]) -> Mapping[str, Record]:
     return {k: _toml_to_record(k, v) for k, v in filters_toml.items()}
 
 
-def _toml_to_record(name: str, record_toml: Mapping[str, Any]) -> Record:
+def _toml_to_record(name: str, record_toml: Mapping[str, Any]) -> RecordConfig:
     description_toml = record_toml.get("description")
     if description_toml is not None and not isinstance(description_toml, str):
         raise ValueError(f"Invalid '.records.{name}.description': '{description_toml}'")
@@ -33,7 +33,7 @@ def _toml_to_record(name: str, record_toml: Mapping[str, Any]) -> Record:
     if not path_toml:
         raise ValueError(f"Invalid .records.{name}.path, must be a string: '{path_toml}'")
 
-    return Record(
+    return RecordConfig(
         name=name,
         description=description_toml,
         sources=sources_set,
