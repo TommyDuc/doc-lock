@@ -8,7 +8,7 @@ from pydantic.dataclasses import dataclass
 @dataclass(frozen=True, kw_only=True, slots=True)
 class DocLockConfig:
     test_tags: Set[str]
-    sources: Mapping[str, "FileSystemSourceConfig"]
+    sources: Mapping[str, "SourceConfig"]
     line_filters: Mapping[str, "LineFilterConfig"]
     records: Mapping[str, "RecordConfig"]
     tests: Mapping[str, "TestConfig"]
@@ -19,6 +19,9 @@ class FileSystemSourceConfig:
     path: Path
     name: str
     description: str | None = None
+
+
+SourceConfig: TypeAlias = FileSystemSourceConfig
 
 
 @dataclass(frozen=True, slots=True)

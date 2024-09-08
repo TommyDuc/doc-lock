@@ -7,6 +7,7 @@ from doc_lock.config_file._config_types import (
     RecordConfig,
     RemoveEmptyLineModifierConfig,
     SortLineModifierConfig,
+    SourceConfig,
     TrimLineModifierConfig,
 )
 from doc_lock.config_file._parsing import parse_config
@@ -22,4 +23,5 @@ __all__ = [
     "RangeLineModifierConfig",
     "RemoveEmptyLineModifierConfig",
     "RecordConfig",
+    "SourceConfig",
 ]
