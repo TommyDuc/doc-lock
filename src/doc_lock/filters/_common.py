@@ -1,11 +1,36 @@
 from collections.abc import Sequence
 
 from doc_lock.config_file._config_types import (
+    LineFilterConfig,
+    LineModifierConfig,
     RangeLineModifierConfig,
     RemoveEmptyLineModifierConfig,
     SortLineModifierConfig,
     TrimLineModifierConfig,
 )
+
+
+def apply_line_filters(lines: Sequence, filters: Sequence[LineFilterConfig]) -> Sequence[str]:
+    for filter in filters:
+        lines = _apply_modifiers(lines, filter.line_modifiers)
+    return lines
+
+
+def _apply_modifiers(lines: Sequence[str], modifiers: Sequence[LineModifierConfig]) -> Sequence[str]:
+    for modifier in modifiers:
+        match modifier:
+            case SortLineModifierConfig() as m:
+                lines = apply_sort_modifier(lines, m)
+            case RemoveEmptyLineModifierConfig() as m:
+                lines = apply_remove_empty_lines_modifier(lines, m)
+            case RangeLineModifierConfig() as m:
+                lines = apply_range_modifier(lines, m)
+            case TrimLineModifierConfig() as m:
+                lines = apply_trim_modifier(lines, m)
+            case _:
+                raise NotImplementedError()
+
+    return lines
 
 
 def apply_sort_modifier(lines: Sequence[str], sort_modifier: SortLineModifierConfig) -> Sequence[str]:

@@ -1,17 +1,58 @@
+from collections.abc import Sequence
+
 import pytest
 
 from doc_lock.config_file._config_types import (
+    LineFilterConfig,
+    LineModifierConfig,
     RangeLineModifierConfig,
     RemoveEmptyLineModifierConfig,
     SortLineModifierConfig,
     TrimLineModifierConfig,
 )
 from doc_lock.filters._common import (
+    _apply_modifiers,
+    apply_line_filters,
     apply_range_modifier,
     apply_remove_empty_lines_modifier,
     apply_sort_modifier,
     apply_trim_modifier,
 )
+
+
+@pytest.fixture()
+def lines() -> Sequence[str]:
+    return [" ", "a,,,", "b", " c ", " d", "e "]
+
+
+@pytest.fixture()
+def modifiers() -> Sequence[LineModifierConfig]:
+    return [
+        TrimLineModifierConfig(),
+        TrimLineModifierConfig(chars=", "),
+        RemoveEmptyLineModifierConfig(),
+        SortLineModifierConfig(order="ascending"),
+        RangeLineModifierConfig(2, 4),
+    ]
+
+
+class Test_apply_line_filters:
+    def test_happy_path(self, lines: Sequence[str], modifiers: Sequence[LineModifierConfig]) -> None:
+        filters = [LineFilterConfig("1", modifiers[:2]), LineFilterConfig("2", modifiers[2:])]
+        returned = apply_line_filters(lines, filters)
+        assert returned == ["b", "c", "d"]
+
+
+class Test_apply_modifiers:
+    def test_empty(self) -> None:
+        lines = []
+        filters = []
+        returned = _apply_modifiers(lines, filters)
+        assert returned == []
+
+    def test_happy_path(self, lines: Sequence[str], modifiers: Sequence[LineModifierConfig]) -> None:
+        returned = _apply_modifiers(lines, modifiers)
+        assert returned == ["b", "c", "d"]
 
 
 class Test_apply_sort_modifier:
