@@ -146,7 +146,7 @@ addopts = ["-vv"]
 markers = []
 
 [tool.mypy]
-plugins = []
+plugins = ["pydantic.mypy"]
 check_untyped_defs = true
 namespace_packages = true
 pretty = true
