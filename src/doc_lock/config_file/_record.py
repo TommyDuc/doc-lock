@@ -19,12 +19,9 @@ def _toml_to_record(name: str, record_toml: Mapping[str, Any]) -> RecordConfig:
     if description_toml is not None and not isinstance(description_toml, str):
         raise ValueError(f"Invalid '.records.{name}.description': '{description_toml}'")
 
-    sources_list_toml = try_get_from_toml_dict(record_toml, "sources", list)
-    if sources_list_toml is None or not all(isinstance(s, str) for s in sources_list_toml):
-        raise ValueError(f"Invalid .records.{name}.sources, must be a list of strings: '{sources_list_toml}'")
-    sources_set = set(sources_list_toml)
-    if len(sources_set) != len(sources_list_toml):
-        raise ValueError(f"Invalid .records.{name}.sources, non-unique elements: '{sources_list_toml}'")
+    source_toml = try_get_from_toml_dict(record_toml, "source", str)
+    if source_toml is None:
+        raise ValueError(f"Invalid .records.{name}.source, must be a string: '{source_toml}'")
 
     filters_list_toml = try_get_from_toml_dict(record_toml, "filters", list)
     if filters_list_toml is None or not all(isinstance(s, str) for s in filters_list_toml):
@@ -37,7 +34,7 @@ def _toml_to_record(name: str, record_toml: Mapping[str, Any]) -> RecordConfig:
     return RecordConfig(
         name=name,
         description=description_toml,
-        sources=sources_set,
+        source=source_toml,
         filters=filters_list_toml,
         path=Path(path_toml),
     )

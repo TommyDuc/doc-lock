@@ -1,6 +1,6 @@
 # TODO
 
-* Record should only accept one source
+* ~~Record should only accept one source~~
 * Specialize exceptions
 * Add tests for exceptions
 * Centralize config validation

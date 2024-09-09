@@ -58,7 +58,7 @@ LineModifierConfig: TypeAlias = (
 @dataclass(frozen=True, kw_only=True, slots=True)
 class RecordConfig:
     name: str
-    sources: Set[str]
+    source: str
     filters: Sequence[str]
     path: Path
     description: str | None = None

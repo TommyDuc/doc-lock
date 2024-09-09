@@ -45,7 +45,7 @@ def crud_fs_record() -> RecordConfig:
     return RecordConfig(
         name="crud-api-reference",
         description="The CRUD routes from the documentation",
-        sources={"crud-api-documentation"},
+        source="crud-api-documentation",
         filters=["doc-crud", "sort"],
         path=Path("crud.md"),
     )
