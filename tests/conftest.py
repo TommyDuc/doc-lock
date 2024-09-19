@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from pathlib import Path
 
 import pytest
@@ -13,6 +14,7 @@ from doc_lock.config_file._config_types import (
     TrimLineModifierConfig,
 )
 from doc_lock.config_file._parsing import DocLockConfig
+from doc_lock.execution.execution_types import Record, RecordFile
 
 
 @pytest.fixture()
@@ -109,3 +111,33 @@ def crud_md_lines() -> Sequence[str]:
         "* api/v1/update",
         "* api/v1/delete",
     ]
+
+
+@pytest.fixture()
+def crud_md_filtered_lines() -> Sequence[str]:
+    return [
+        "api/v1/create",
+        "api/v1/delete",
+        "api/v1/read",
+        "api/v1/update",
+    ]
+
+
+@pytest.fixture()
+def crud_fs_record_file(crud_fs_record_config: RecordConfig, crud_md_lines: Sequence[str]) -> RecordFile:
+    return RecordFile(
+        file_lines=crud_md_lines,
+        record_name=crud_fs_record_config.name,
+        source_name=crud_fs_record_config.source_name,
+    )
+
+
+@pytest.fixture()
+def crud_fs_record(
+    crud_fs_record_config: RecordConfig, crud_fs_record_file: RecordFile, crud_md_filtered_lines: Sequence[str]
+) -> Record:
+    return Record(
+        filtered_lines=crud_md_filtered_lines,
+        record_config=crud_fs_record_config,
+        record_file=crud_fs_record_file,
+    )
