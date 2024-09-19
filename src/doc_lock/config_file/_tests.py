@@ -52,7 +52,7 @@ def _toml_to_test(name: str, test_toml: Mapping[str, Any]) -> TestConfig:
         name=name,
         description=description_toml,
         tags=tags_set,
-        records=records_set,
+        records_names=records_set,
         equality=equality_toml,
         line_count=line_count_toml,
     )

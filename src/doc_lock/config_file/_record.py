@@ -34,7 +34,7 @@ def _toml_to_record(name: str, record_toml: Mapping[str, Any]) -> RecordConfig:
     return RecordConfig(
         name=name,
         description=description_toml,
-        source=source_toml,
+        source_name=source_toml,
         filters=filters_list_toml,
         path=Path(path_toml),
     )

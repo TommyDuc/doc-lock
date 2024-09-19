@@ -41,18 +41,18 @@ def crud_fs_source(dev_resource_path: Path) -> FileSystemSourceConfig:
 
 
 @pytest.fixture()
-def crud_fs_record() -> RecordConfig:
+def crud_fs_record_config() -> RecordConfig:
     return RecordConfig(
         name="crud-api-reference",
         description="The CRUD routes from the documentation",
-        source="crud-api-documentation",
+        source_name="crud-api-documentation",
         filters=["doc-crud", "sort"],
         path=Path("crud.md"),
     )
 
 
 @pytest.fixture()
-def dev_config(crud_fs_source: FileSystemSourceConfig, crud_fs_record: RecordConfig) -> DocLockConfig:
+def dev_config(crud_fs_source: FileSystemSourceConfig, crud_fs_record_config: RecordConfig) -> DocLockConfig:
     return DocLockConfig(
         test_tags={
             "crud",
@@ -78,14 +78,14 @@ def dev_config(crud_fs_source: FileSystemSourceConfig, crud_fs_record: RecordCon
             ),
         },
         records={
-            crud_fs_record.name: crud_fs_record,
+            crud_fs_record_config.name: crud_fs_record_config,
         },
         tests={
             "crud-routes": TestConfig(
                 name="crud-routes",
                 description="Insure the CRUD routes from the documentation are the same than in the code",
                 tags={"documentation", "crud"},
-                records={"crud-api-reference", "code-crud-routes"},
+                records_names={"crud-api-reference", "code-crud-routes"},
                 equality=True,
                 line_count=4,
             ),

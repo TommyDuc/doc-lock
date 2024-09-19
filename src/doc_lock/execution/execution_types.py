@@ -7,12 +7,12 @@ RecordFileKey: TypeAlias = tuple[str, str]
 
 @dataclass(frozen=True, slots=True)
 class RecordFile:
-    record: str
-    source: str
+    record_name: str
+    source_name: str
     file_lines: Sequence[str]
 
     @property
     def key(self) -> RecordFileKey:
-        return (self.record, self.source)
+        return (self.record_name, self.source_name)
 
 

@@ -13,8 +13,6 @@ def source_name(crud_fs_source: FileSystemSourceConfig) -> str:
 
 
 @pytest.fixture()
-def record_name(crud_fs_record: RecordConfig) -> str:
-    return crud_fs_record.name
 
 
 @pytest.fixture()
@@ -33,11 +31,13 @@ def crud_md_lines() -> Sequence[str]:
         "* api/v1/update",
         "* api/v1/delete",
     ]
+def record_name(crud_fs_record_config: RecordConfig) -> str:
+    return crud_fs_record_config.name
 
 
 @pytest.fixture()
 def crud_md_record_file(source_name: str, record_name: str, crud_md_lines: Sequence[str]) -> RecordFile:
-    return RecordFile(record=record_name, source=source_name, file_lines=crud_md_lines)
+    return RecordFile(record_name=record_name, source_name=source_name, file_lines=crud_md_lines)
 
 
 class Test_fetch_fs_records:
