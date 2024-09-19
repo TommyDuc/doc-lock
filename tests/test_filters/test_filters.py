@@ -37,6 +37,9 @@ def modifiers() -> Sequence[LineModifierConfig]:
 
 
 class Test_apply_line_filters:
+    def test_empty(self) -> None:
+        assert apply_line_filters([], []) == []
+
     def test_happy_path(self, lines: Sequence[str], modifiers: Sequence[LineModifierConfig]) -> None:
         filters = [LineFilterConfig("1", modifiers[:2]), LineFilterConfig("2", modifiers[2:])]
         returned = apply_line_filters(lines, filters)
@@ -45,10 +48,7 @@ class Test_apply_line_filters:
 
 class Test_apply_modifiers:
     def test_empty(self) -> None:
-        lines = []
-        filters = []
-        returned = _apply_modifiers(lines, filters)
-        assert returned == []
+        assert _apply_modifiers([], []) == []
 
     def test_happy_path(self, lines: Sequence[str], modifiers: Sequence[LineModifierConfig]) -> None:
         returned = _apply_modifiers(lines, modifiers)
