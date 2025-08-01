@@ -2,7 +2,7 @@
 
 An invisible dependency checker.
 
-**This project is still very much incomplete and not functional and stuck in procastination. I'll probably rewrite it in, wait for it, Rust, as an excuse to learn it and correct some mistake like doing manual custom parsing instead of using Json Schema. It is left here publicly as my portfolio**
+**This project is still very much incomplete and not functional and stuck in procastination. I'll probably rewrite it in, wait for it, Rust, as an excuse to learn it and correct some mistake like doing manual custom parsing instead of using Json Schema and also use ripgrep. It is left here publicly as my portfolio**
 
 `doc-lock` is a tool used to test if changes across multiple code repositories or external projects will remain valid.
 Often times it is impossible to make sure that some values such as environment variables' names and documentation match what they are supposed to represent.
